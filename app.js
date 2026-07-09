@@ -1,0 +1,25 @@
+import express from 'express';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import authRoutes from './routes/auth.js'
+import addressroutes from './routes/address.js'
+
+
+// Initialize the Express application
+const app = express();
+
+
+app.use(express.json());
+app.use(cors());
+app.use(cookieParser());
+
+// A simple test route
+app.get('/', (req, res) => {
+    res.send('Step 1 complete: Express App is running!');
+});
+
+app.use('/api/auth',authRoutes)
+app.use('/api/address',addressroutes)
+
+// Export the app so index.js can use it
+export default app;
