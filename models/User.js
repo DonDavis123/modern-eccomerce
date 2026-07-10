@@ -25,6 +25,10 @@ const userSchema = new mongoose.Schema(
             enum: ['user', 'admin'],
             default: 'user',
         },
+        isblocked:{
+            type:Boolean,
+            default:false
+        },
     },
     {
         timestamps: true,
@@ -40,5 +44,5 @@ userSchema.pre('save', async function () {
     this.password = await bcrypt.hash(this.password, salt);
 });
 
-const User = mongoose.model('User', userSchema);
-export default User;
+
+export default mongoose.models.User || mongoose.model('User', userSchema);

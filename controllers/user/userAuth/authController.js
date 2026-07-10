@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import User from "../models/user.js";
-import {generateToken} from '../utils/generateToken.js';
+import User from "../../../models/User.js";
+import {generateToken} from '../../../utils/generatetoken.js';
 
 export const register = async (req, res) => {
     try {

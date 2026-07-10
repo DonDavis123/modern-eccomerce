@@ -1,5 +1,5 @@
 import express from "express";
-import {addAddress,updateAddress,getAddresses,deleteAddress} from "../controllers/addressController.js"
+import {addAddress,updateAddress,getAddresses,deleteAddress} from "../controllers/user/userAddressHandle/addressController.js"
 import {protect} from "../middleware/Authmiddleware.js"
 
 

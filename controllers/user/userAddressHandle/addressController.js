@@ -1,6 +1,6 @@
-import Address from '../models/Address.js';
+import Address from '../../../models/address.js';
 import bcrypt from "bcryptjs";
-import User from "../models/user.js";
+import User from "../../../models/User.js";
 
 export const addAddress = async (req, res) => {
     try {
@@ -145,3 +145,6 @@ export const deleteAddress = async (req, res) => {
         res.status(500).json({ message: "Server error while deleting address" });
     }
 };
+
+
+
