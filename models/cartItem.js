@@ -14,3 +14,19 @@ const cartItemSchema = new mongoose.Schema({
         default: 1
     }
 }, { _id: false }); // Prevents Mongoose from generating useless sub-IDs
+
+
+const cartSchema = new mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User', // This must exactly match the name of your User model
+        required: true,
+        unique: true // Ensures one user only ever has one active cart
+    },
+    items: [cartItemSchema] // Embeds the item schema array
+}, { 
+    timestamps: true // Automatically adds createdAt and updatedAt dates
+});
+
+// 3. Export the model
+export default mongoose.model('Cart', cartSchema);
