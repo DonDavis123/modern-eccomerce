@@ -1,7 +1,7 @@
 import express from "express";
 
 import {protect} from "../middleware/Authmiddleware.js"
-import{getProducts} from "../controllers/user/userProductHandle/userProducts.js"
+
 import{addToCart,removeFromCart,getCart} from "../controllers/user/userCarthandle/cartContrller.js"
 
 

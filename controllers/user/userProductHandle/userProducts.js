@@ -1,29 +1,33 @@
-// Import your Mongoose Product model
-// (Adjust the path if your folder structure is slightly different)
-import Product from '../../../models/product.js';
-
-
-export const getProducts = async (req, res) => {
+import Product from '../../../models/product.js'
+export const getPublicProducts = async (req, res) => {
+    
     try {
-        // Fetch products from the database. 
-        // Tip: You can add an object like { isActive: true } inside find() 
-        // if you want to hide deleted or out-of-stock items from normal users.
-        const products = await Product.find({});
+        console.log("🔍 Postman sent this query: - userProducts.js:5", req.query); 
 
-        // Send a successful response with the data
+       
+        const { deviceBrand, model, material, color } = req.query;
+
+        // Base filter: NEVER show deleted products to the public
+        let queryFilter = { isDeleted: false };
+
+        // (Optional) Hide out-of-stock items from the public store
+        // queryFilter.stock = { $gt: 0 }; 
+
+        // Apply dynamic filters
+        if (deviceBrand) queryFilter.deviceBrand = deviceBrand;
+        if (material) queryFilter.material = material;
+        if (color) queryFilter.color = color;
+        if (model) queryFilter.compatibleModels = { $in: [model] };
+
+        const products = await Product.find(queryFilter);
+
         res.status(200).json({
             success: true,
             count: products.length,
             data: products
         });
-
     } catch (error) {
-        console.error("Error fetching user products: - userProducts.js:21", error);
-        
-        // Send an error response if the database query fails
-        res.status(500).json({
-            success: false,
-            message: "Server Error: Could not fetch the product list."
-        });
+        console.error("❌ Error fetching public products: - userProducts.js:30", error.message);
+        res.status(500).json({ success: false, message: "Server Error" });
     }
 };
